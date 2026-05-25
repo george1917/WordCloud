@@ -1,0 +1,412 @@
+/* Cyberpunk 2077 / Synthwave Aesthetic System */
+
+:root {
+  /* Neon Palette */
+  --neon-pink: #ff0055;
+  --neon-cyan: #00f0ff;
+  --neon-green: #39ff14;
+  --neon-yellow: #fffb00;
+  --neon-purple: #b900ff;
+  
+  /* Theme Backgrounds */
+  --bg-dark: #0a0a14;
+  --bg-panel: rgba(16, 16, 32, 0.85);
+  --bg-input: rgba(8, 8, 16, 0.9);
+  
+  /* Borders and Glows */
+  --border-cyan: 1px solid rgba(0, 240, 255, 0.4);
+  --border-pink: 1px solid rgba(255, 0, 85, 0.4);
+  --border-purple: 1px solid rgba(185, 0, 255, 0.4);
+  
+  --glow-cyan: 0 0 10px rgba(0, 240, 255, 0.6), 0 0 20px rgba(0, 240, 255, 0.2);
+  --glow-pink: 0 0 10px rgba(255, 0, 85, 0.6), 0 0 20px rgba(255, 0, 85, 0.2);
+  --glow-green: 0 0 10px rgba(57, 255, 20, 0.6), 0 0 20px rgba(57, 255, 20, 0.2);
+  --glow-purple: 0 0 10px rgba(185, 0, 255, 0.6), 0 0 20px rgba(185, 0, 255, 0.2);
+  
+  /* Typography */
+  --font-cyber: 'Orbitron', 'Noto Sans TC', sans-serif;
+  --font-tech: 'Rajdhani', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+
+  color-scheme: dark;
+  font-family: var(--font-tech);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: #e2e8f0;
+  font-family: var(--font-tech);
+  font-size: 16px;
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Cyber Grid Background */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+  background-size: 30px 30px;
+  background-position: center center;
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* Scanlines and Vignette Effect */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: 
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+    radial-gradient(circle, rgba(0,0,0,0) 60%, rgba(0,0,0,0.7) 100%);
+  background-size: 100% 4px, 100% 100%;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+/* Scrollbar Style */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--neon-cyan);
+  border-radius: 4px;
+  box-shadow: 0 0 5px var(--neon-cyan);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-pink);
+  box-shadow: 0 0 5px var(--neon-pink);
+}
+
+/* Layout App Container */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cyberpunk Card / Panel Container */
+.cyber-panel {
+  background: var(--bg-panel);
+  border: var(--border-cyan);
+  box-shadow: var(--glow-cyan);
+  position: relative;
+  clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px));
+  padding: 20px;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.cyber-panel::before {
+  content: "SYS.ONLINE";
+  position: absolute;
+  top: 4px;
+  right: 15px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--neon-cyan);
+  letter-spacing: 1px;
+  opacity: 0.6;
+}
+
+.cyber-panel.pink {
+  border: var(--border-pink);
+  box-shadow: var(--glow-pink);
+}
+
+.cyber-panel.pink::before {
+  content: "SYS.CORE_ERR";
+  color: var(--neon-pink);
+}
+
+.cyber-panel.purple {
+  border: var(--border-purple);
+  box-shadow: var(--glow-purple);
+}
+
+.cyber-panel.purple::before {
+  content: "SYS.NET_SEC";
+  color: var(--neon-purple);
+}
+
+/* Glitch Animation */
+@keyframes glitch {
+  0% {
+    text-shadow: 0.05em 0 0 rgba(255,0,85,.75), -0.025em -0.05em 0 rgba(0,240,255,.75),
+      0.025em 0.05em 0 rgba(57,255,20,.75);
+  }
+  14% {
+    text-shadow: 0.05em 0 0 rgba(255,0,85,.75), -0.025em -0.05em 0 rgba(0,240,255,.75),
+      0.025em 0.05em 0 rgba(57,255,20,.75);
+  }
+  15% {
+    text-shadow: -0.05em -0.025em 0 rgba(255,0,85,.75), 0.025em 0.025em 0 rgba(0,240,255,.75),
+      -0.05em -0.05em 0 rgba(57,255,20,.75);
+  }
+  49% {
+    text-shadow: -0.05em -0.025em 0 rgba(255,0,85,.75), 0.025em 0.025em 0 rgba(0,240,255,.75),
+      -0.05em -0.05em 0 rgba(57,255,20,.75);
+  }
+  50% {
+    text-shadow: 0.025em 0.05em 0 rgba(255,0,85,.75), 0.05em 0 0 rgba(0,240,255,.75),
+      0 -0.05em 0 rgba(57,255,20,.75);
+  }
+  99% {
+    text-shadow: 0.025em 0.05em 0 rgba(255,0,85,.75), 0.05em 0 0 rgba(0,240,255,.75),
+      0 -0.05em 0 rgba(57,255,20,.75);
+  }
+  100% {
+    text-shadow: -0.025em 0 0 rgba(255,0,85,.75), -0.025em -0.025em 0 rgba(0,240,255,.75),
+      -0.025em -0.05em 0 rgba(57,255,20,.75);
+  }
+}
+
+.glitch-text {
+  font-family: var(--font-cyber);
+  font-weight: 900;
+  text-transform: uppercase;
+  position: relative;
+  text-shadow: 0.05em 0 0 rgba(255,0,85,.75), -0.05em -0.025em 0 rgba(0,240,255,.75),
+    0.025em 0.05em 0 rgba(57,255,20,.75);
+  animation: glitch 1.5s infinite;
+}
+
+/* Cyber Button */
+.cyber-button {
+  background: transparent;
+  border: 1px solid var(--neon-cyan);
+  color: var(--neon-cyan);
+  font-family: var(--font-cyber);
+  font-weight: bold;
+  padding: 10px 20px;
+  cursor: pointer;
+  clip-path: polygon(10px 0%, 100% 0%, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0% 100%, 0% 10px);
+  position: relative;
+  transition: all 0.2s ease;
+  box-shadow: 0px 0px 5px rgba(0, 240, 255, 0.2);
+}
+
+.cyber-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--neon-cyan);
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.cyber-button:hover {
+  color: #000;
+  box-shadow: var(--glow-cyan);
+}
+
+.cyber-button:hover::before {
+  transform: scaleX(1);
+}
+
+.cyber-button.pink {
+  border-color: var(--neon-pink);
+  color: var(--neon-pink);
+  box-shadow: 0px 0px 5px rgba(255, 0, 85, 0.2);
+}
+
+.cyber-button.pink::before {
+  background: var(--neon-pink);
+}
+
+.cyber-button.pink:hover {
+  color: #fff;
+  box-shadow: var(--glow-pink);
+}
+
+.cyber-button.green {
+  border-color: var(--neon-green);
+  color: var(--neon-green);
+  box-shadow: 0px 0px 5px rgba(57, 255, 20, 0.2);
+}
+
+.cyber-button.green::before {
+  background: var(--neon-green);
+}
+
+.cyber-button.green:hover {
+  color: #000;
+  box-shadow: var(--glow-green);
+}
+
+/* Cyber Form Inputs */
+.cyber-input {
+  background: var(--bg-input);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  color: #e2e8f0;
+  padding: 12px;
+  font-family: var(--font-mono);
+  outline: none;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.cyber-input:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+.cyber-textarea {
+  background: var(--bg-input);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  color: #e2e8f0;
+  padding: 12px;
+  font-family: var(--font-mono);
+  outline: none;
+  transition: all 0.3s ease;
+  width: 100%;
+  resize: vertical;
+  min-height: 120px;
+}
+
+.cyber-textarea:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+/* Cyber Select Controls */
+.cyber-select {
+  background: var(--bg-dark);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  color: var(--neon-cyan);
+  padding: 8px 12px;
+  font-family: var(--font-tech);
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cyber-select:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+.cyber-select option {
+  background-color: var(--bg-dark);
+  color: #e2e8f0;
+}
+
+/* Cyber Slider */
+.cyber-slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  background: rgba(0, 240, 255, 0.1);
+  outline: none;
+  border: 1px solid rgba(0, 240, 255, 0.2);
+}
+
+.cyber-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--neon-cyan);
+  box-shadow: var(--glow-cyan);
+  cursor: pointer;
+  clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+}
+
+.cyber-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: var(--neon-cyan);
+  box-shadow: var(--glow-cyan);
+  cursor: pointer;
+  border: none;
+  clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+}
+
+/* Cyber Header Glow Line */
+.glow-line {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon-cyan), var(--neon-pink), transparent);
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.8);
+  margin-bottom: 24px;
+}
+
+/* Cyber Tag/Badge */
+.cyber-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: rgba(0, 240, 255, 0.1);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  color: var(--neon-cyan);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-shadow: 0 0 5px rgba(0, 240, 255, 0.5);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+
+.cyber-tag.pink {
+  background: rgba(255, 0, 85, 0.1);
+  border: 1px solid rgba(255, 0, 85, 0.3);
+  color: var(--neon-pink);
+  text-shadow: 0 0 5px rgba(255, 0, 85, 0.5);
+}
+
+.cyber-tag.green {
+  background: rgba(57, 255, 20, 0.1);
+  border: 1px solid rgba(57, 255, 20, 0.3);
+  color: var(--neon-green);
+  text-shadow: 0 0 5px rgba(57, 255, 20, 0.5);
+}
+
+/* Cyber Grid Layouts */
+.grid-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .grid-container {
+    grid-template-columns: 350px 1fr;
+  }
+}
+
+.controls-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
