@@ -16,26 +16,43 @@ interface WordCloudCanvasProps {
   refreshKey: number;
 }
 
-// Neon Theme Colors mapping
 const THEME_COLORS: Record<CyberTheme, string[]> = {
   'cyber-neon': ['#ff0055', '#00f0ff', '#b900ff', '#fffb00', '#ff00ff'],
   'toxic-acid': ['#39ff14', '#fffb00', '#00ffaa', '#88ff00', '#ffffff'],
   'synthwave': ['#ff007f', '#00a8ff', '#9b59b6', '#f39c12', '#e74c3c'],
-  'matrix-digital': ['#39ff14', '#00dd00', '#00aa00', '#55ff55', '#228822']
+  'matrix': ['#39ff14', '#00dd00', '#00aa00', '#55ff55', '#228822'],
+  'chrome': ['#ffffff', '#00d2ff', '#e2e8f0', '#94a3b8', '#38bdf8'],
+  'vampire': ['#ff0033', '#ffd700', '#ff3366', '#ff0000', '#b30000'],
+  'solarpunk': ['#10b981', '#f59e0b', '#34d399', '#fbbf24', '#6ee7b7'],
+  'frozen': ['#a5f3fc', '#3b82f6', '#06b6d4', '#60a5fa', '#e0f2fe'],
+  'burning': ['#f97316', '#fbbf24', '#ef4444', '#f97316', '#ea580c'],
+  'royal': ['#eab308', '#facc15', '#ffd700', '#ca8a04', '#ffffff']
 };
 
 const THEME_BG: Record<CyberTheme, string> = {
   'cyber-neon': '#070710',
   'toxic-acid': '#040804',
   'synthwave': '#0f0514',
-  'matrix-digital': '#000000'
+  'matrix': '#000000',
+  'chrome': '#161920',
+  'vampire': '#080004',
+  'solarpunk': '#09100c',
+  'frozen': '#050a14',
+  'burning': '#0b0402',
+  'royal': '#050505'
 };
 
 const THEME_GRID: Record<CyberTheme, string> = {
   'cyber-neon': 'rgba(0, 240, 255, 0.04)',
   'toxic-acid': 'rgba(57, 255, 20, 0.03)',
   'synthwave': 'rgba(255, 0, 127, 0.04)',
-  'matrix-digital': 'rgba(0, 255, 0, 0.05)'
+  'matrix': 'rgba(0, 255, 0, 0.05)',
+  'chrome': 'rgba(255, 255, 255, 0.03)',
+  'vampire': 'rgba(255, 0, 50, 0.04)',
+  'solarpunk': 'rgba(16, 185, 129, 0.04)',
+  'frozen': 'rgba(165, 243, 252, 0.04)',
+  'burning': 'rgba(249, 115, 22, 0.04)',
+  'royal': 'rgba(234, 179, 8, 0.04)'
 };
 
 export const WordCloudCanvas = ({

@@ -52,9 +52,9 @@ export const TextInput: React.FC<TextInputProps> = ({
 
   return (
     <div className="cyber-panel" style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid rgba(0, 240, 255, 0.15)', paddingBottom: '10px' }}>
-        <Type size={16} style={{ color: 'var(--neon-cyan)' }} />
-        <h2 style={{ fontSize: '18px', fontFamily: 'var(--font-cyber)', margin: 0, textShadow: '0 0 5px rgba(0,240,255,0.3)' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '10px' }}>
+        <Type size={16} style={{ color: 'var(--cyber-primary)', transition: 'color 0.4s ease' }} />
+        <h2 style={{ fontSize: '18px', fontFamily: 'var(--font-cyber)', margin: 0, textShadow: '0 0 5px var(--cyber-primary)', transition: 'all 0.4s ease' }}>
           DATA.INPUT // 資料庫
         </h2>
       </div>
@@ -98,8 +98,8 @@ export const TextInput: React.FC<TextInputProps> = ({
       </div>
 
       {wordFreqs.length > 0 && (
-        <div style={{ marginTop: '10px', borderTop: '1px dashed rgba(0, 240, 255, 0.15)', paddingTop: '15px' }}>
-          <div style={{ fontFamily: 'var(--font-cyber)', fontSize: '12px', color: 'var(--neon-green)', marginBottom: '10px', display: 'flex', justifyContent: 'space-between' }}>
+        <div style={{ marginTop: '10px', borderTop: '1px dashed rgba(255, 255, 255, 0.08)', paddingTop: '15px' }}>
+          <div style={{ fontFamily: 'var(--font-cyber)', fontSize: '12px', color: 'var(--cyber-secondary)', marginBottom: '10px', display: 'flex', justifyContent: 'space-between', transition: 'color 0.4s ease' }}>
             <span>TOP_FREQ.ANALYSIS // 詞頻分析</span>
             <span>TOTAL: {wordFreqs.length}</span>
           </div>
@@ -111,15 +111,15 @@ export const TextInput: React.FC<TextInputProps> = ({
                 <div key={idx} style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: '12px' }}>
                     <span style={{ color: '#fff', fontWeight: '500' }}>#{idx + 1} {word.text}</span>
-                    <span style={{ color: 'var(--neon-cyan)' }}>{word.value} FPS</span>
+                    <span style={{ color: 'var(--cyber-primary)', transition: 'color 0.4s ease' }}>{word.value} FPS</span>
                   </div>
-                  <div style={{ height: '4px', background: 'rgba(0, 240, 255, 0.1)', border: '1px solid rgba(0,240,255,0.1)', position: 'relative' }}>
+                  <div style={{ height: '4px', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.05)', position: 'relative' }}>
                     <div style={{
                       height: '100%',
                       width: `${percentage}%`,
-                      background: 'linear-gradient(90deg, var(--neon-cyan), var(--neon-purple))',
-                      boxShadow: '0 0 5px var(--neon-cyan)',
-                      transition: 'width 0.4s ease-out'
+                      background: 'linear-gradient(90deg, var(--cyber-primary), var(--cyber-secondary))',
+                      boxShadow: '0 0 5px var(--cyber-primary)',
+                      transition: 'width 0.4s ease-out, background 0.4s ease, box-shadow 0.4s ease'
                     }}></div>
                   </div>
                 </div>

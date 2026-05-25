@@ -1,9 +1,8 @@
-import React from 'react';
 import { Cpu, CloudLightning, Terminal } from 'lucide-react';
 
-export const Header: React.FC = () => {
+export const Header = () => {
   return (
-    <header style={{ padding: '24px 20px', borderBottom: '1px solid rgba(0, 240, 255, 0.15)', background: 'rgba(8, 8, 16, 0.9)' }}>
+    <header style={{ padding: '24px 20px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', background: 'var(--cyber-bg-input)', transition: 'background 0.4s ease' }}>
       <div style={{
         maxWidth: '1400px',
         margin: '0 auto',
@@ -15,22 +14,23 @@ export const Header: React.FC = () => {
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <div style={{
-            background: 'rgba(255, 0, 85, 0.1)',
-            border: '1px solid var(--neon-pink)',
+            background: 'rgba(255, 255, 255, 0.02)',
+            border: '1px solid var(--cyber-secondary)',
             borderRadius: '4px',
             padding: '8px',
-            boxShadow: 'var(--glow-pink)',
+            boxShadow: 'var(--cyber-glow-secondary)',
             display: 'flex',
             alignItems: 'center',
-            justifyContent: 'center'
+            justifyContent: 'center',
+            transition: 'all 0.4s ease'
           }}>
-            <CloudLightning size={24} className="neon-icon" style={{ color: 'var(--neon-pink)', filter: 'drop-shadow(0 0 5px var(--neon-pink))' }} />
+            <CloudLightning size={24} className="neon-icon" style={{ color: 'var(--cyber-secondary)', filter: 'drop-shadow(0 0 5px var(--cyber-secondary))', transition: 'all 0.4s ease' }} />
           </div>
           <div>
             <h1 className="glitch-text" style={{ fontSize: '28px', letterSpacing: '2px', margin: 0, color: '#fff' }}>
               CYBERCLOUD
             </h1>
-            <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--neon-cyan)', textShadow: '0 0 3px rgba(0, 240, 255, 0.5)', marginTop: '2px' }}>
+            <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--cyber-primary)', textShadow: '0 0 3px var(--cyber-primary)', marginTop: '2px', transition: 'all 0.4s ease' }}>
               ONLINE NEON WORD CLOUD ENGINE // V1.0
             </p>
           </div>

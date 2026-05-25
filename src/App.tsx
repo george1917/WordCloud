@@ -40,7 +40,7 @@ function App() {
   };
 
   return (
-    <>
+    <div className={`theme-${options.theme}`} style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <Header />
       
       <main style={{ flex: 1, width: '100%' }}>
@@ -81,7 +81,7 @@ function App() {
       <footer style={{
         textAlign: 'center',
         padding: '20px',
-        borderTop: '1px solid rgba(0, 240, 255, 0.1)',
+        borderTop: '1px solid rgba(255, 255, 255, 0.08)',
         background: 'rgba(5, 5, 10, 0.95)',
         fontFamily: 'var(--font-mono)',
         fontSize: '11px',
@@ -93,7 +93,7 @@ function App() {
           DESIGNED FOR METROPOLIS // CORE BUILD TERMINAL 0xFF3E
         </div>
       </footer>
-    </>
+    </div>
   );
 }
 

@@ -1,7 +1,17 @@
 import React from 'react';
 import { Sliders, RefreshCw } from 'lucide-react';
 
-export type CyberTheme = 'cyber-neon' | 'toxic-acid' | 'synthwave' | 'matrix-digital';
+export type CyberTheme =
+  | 'cyber-neon'
+  | 'toxic-acid'
+  | 'synthwave'
+  | 'matrix'
+  | 'chrome'
+  | 'vampire'
+  | 'solarpunk'
+  | 'frozen'
+  | 'burning'
+  | 'royal';
 
 export interface ControlOptions {
   maxWords: number;
@@ -32,10 +42,10 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
 
   return (
     <div className="cyber-panel purple" style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(185, 0, 255, 0.15)', paddingBottom: '10px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '10px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Sliders size={16} style={{ color: 'var(--neon-purple)' }} />
-          <h2 style={{ fontSize: '18px', fontFamily: 'var(--font-cyber)', margin: 0, textShadow: '0 0 5px rgba(185,0,255,0.3)' }}>
+          <Sliders size={16} style={{ color: 'var(--cyber-primary)', transition: 'color 0.4s ease' }} />
+          <h2 style={{ fontSize: '18px', fontFamily: 'var(--font-cyber)', margin: 0, textShadow: '0 0 5px var(--cyber-primary)', transition: 'all 0.4s ease' }}>
             SYSTEM.CONFIG // 設定
           </h2>
         </div>
@@ -52,7 +62,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
 
       {/* Theme selection */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-        <label style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--neon-purple)' }}>
+        <label style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--cyber-primary)', transition: 'color 0.4s ease' }}>
           COLOR_THEME // 霓虹配色
         </label>
         <select
@@ -60,17 +70,23 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
           value={options.theme}
           onChange={(e) => updateOption('theme', e.target.value as CyberTheme)}
         >
-          <option value="cyber-neon">CYBER NEON (極限霓虹)</option>
+          <option value="cyber-neon">CYBER NEON (經典霓虹)</option>
           <option value="toxic-acid">TOXIC ACID (生化劇毒)</option>
-          <option value="synthwave">SYNTHWAVE DREAM (復古電音)</option>
-          <option value="matrix-digital">MATRIX DIGITAL (駭客矩陣)</option>
+          <option value="synthwave">SYNTHWAVE (復古電音)</option>
+          <option value="matrix">MATRIX (駭客矩陣)</option>
+          <option value="chrome">CHROME (鉻金機械)</option>
+          <option value="vampire">VAMPIRE (暗夜血魔)</option>
+          <option value="solarpunk">SOLARPUNK (生態綠能)</option>
+          <option value="frozen">FROZEN (極寒冰封)</option>
+          <option value="burning">BURNING (煉獄熔岩)</option>
+          <option value="royal">ROYAL (荒坂奢華)</option>
         </select>
       </div>
 
       {/* Max words */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: '12px' }}>
-          <span style={{ color: 'var(--neon-purple)' }}>MAX_WORDS // 最大詞數</span>
+          <span style={{ color: 'var(--cyber-primary)', transition: 'color 0.4s ease' }}>MAX_WORDS // 最大詞數</span>
           <span style={{ color: '#fff' }}>{options.maxWords}</span>
         </div>
         <input
@@ -87,7 +103,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
       <div style={{ display: 'flex', gap: '15px' }}>
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '6px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: '12px' }}>
-            <span style={{ color: 'var(--neon-purple)' }}>MIN_SIZE</span>
+            <span style={{ color: 'var(--cyber-primary)', transition: 'color 0.4s ease' }}>MIN_SIZE</span>
             <span style={{ color: '#fff' }}>{options.minFontSize}px</span>
           </div>
           <input
@@ -102,7 +118,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
         
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '6px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: '12px' }}>
-            <span style={{ color: 'var(--neon-purple)' }}>MAX_SIZE</span>
+            <span style={{ color: 'var(--cyber-primary)', transition: 'color 0.4s ease' }}>MAX_SIZE</span>
             <span style={{ color: '#fff' }}>{options.maxFontSize}px</span>
           </div>
           <input
@@ -118,7 +134,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
 
       {/* Rotation toggle */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '5px 0' }}>
-        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--neon-purple)' }}>
+        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--cyber-primary)', transition: 'color 0.4s ease' }}>
           ALLOW_ROTATION // 垂直旋轉
         </span>
         <label style={{ position: 'relative', display: 'inline-block', width: '44px', height: '20px', cursor: 'pointer' }}>
@@ -134,8 +150,8 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
             left: 0,
             right: 0,
             bottom: 0,
-            backgroundColor: options.allowRotation ? 'rgba(185, 0, 255, 0.2)' : 'rgba(255,255,255,0.05)',
-            border: options.allowRotation ? '1px solid var(--neon-purple)' : '1px solid rgba(255,255,255,0.1)',
+            backgroundColor: options.allowRotation ? 'rgba(255, 255, 255, 0.05)' : 'rgba(255,255,255,0.05)',
+            border: options.allowRotation ? '1px solid var(--cyber-secondary)' : '1px solid rgba(255,255,255,0.1)',
             transition: '.3s',
             clipPath: 'polygon(5px 0%, 100% 0%, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0% 100%, 0% 5px)'
           }}>
@@ -146,9 +162,9 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
               width: '10px',
               left: options.allowRotation ? '28px' : '4px',
               bottom: '4px',
-              backgroundColor: options.allowRotation ? 'var(--neon-purple)' : '#6b7280',
-              boxShadow: options.allowRotation ? 'var(--glow-purple)' : 'none',
-              transition: '.3s',
+              backgroundColor: options.allowRotation ? 'var(--cyber-secondary)' : '#6b7280',
+              boxShadow: options.allowRotation ? 'var(--cyber-glow-secondary)' : 'none',
+              transition: '.3s, background 0.4s ease, box-shadow 0.4s ease',
               clipPath: 'polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%)'
             }} />
           </span>
@@ -157,7 +173,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
 
       {/* Exclusions */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-        <label style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--neon-purple)' }}>
+        <label style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--cyber-primary)', transition: 'color 0.4s ease' }}>
           EXCLUDE_WORDS // 排除詞庫 (以逗號分隔)
         </label>
         <input
